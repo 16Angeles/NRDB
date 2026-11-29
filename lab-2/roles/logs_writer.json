@@ -1,0 +1,12 @@
+{
+  "cluster_permissions": [
+    "indices:data/write/bulk"
+  ],
+  "index_permissions": [
+    {
+      "index_patterns": ["logs"],
+      "allowed_actions": ["write"]
+    }
+  ],
+  "tenant_permissions": []
+}

@@ -1,0 +1,16 @@
+FROM opensearchproject/opensearch:3.8.0
+
+ARG NODE_NAME
+
+USER root
+
+COPY --chown=1000:1000 certs/root-ca.pem /usr/share/opensearch/config/certs/root-ca.pem
+COPY --chown=1000:1000 certs/${NODE_NAME}.pem /usr/share/opensearch/config/certs/node.pem
+COPY --chown=1000:1000 certs/${NODE_NAME}.key /usr/share/opensearch/config/certs/node.key
+
+RUN chmod 600 /usr/share/opensearch/config/certs/node.key
+
+RUN /usr/share/opensearch/bin/opensearch-plugin install --batch \
+    https://github.com/opensearch-project/opensearch-prometheus-exporter/releases/download/3.8.0.0/prometheus-exporter-3.8.0.0.zip
+
+USER opensearch

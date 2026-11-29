@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 20s
+  scrape_timeout: 15s
+
+scrape_configs:
+  - job_name: opensearch
+    scheme: https
+    metrics_path: /_prometheus/metrics
+
+    basic_auth:
+      username: monitor_user
+      password_file: /run/secrets/monitor_password
+
+    tls_config:
+      ca_file: /etc/prometheus/root-ca.pem
+
+    static_configs:
+      - targets:
+          - opensearch-hot:9200
+          - opensearch-warm:9200
