@@ -1,0 +1,23 @@
+{
+  "index_patterns": ["logs*"],
+  "data_stream": {},
+  "template": {
+    "settings": {
+      "index.number_of_shards": 1,
+      "index.number_of_replicas": 0,
+      "index.routing.allocation.require.temp": "hot"
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "time": { "type": "date" },
+        "remote_addr": { "type": "ip" },
+        "method": { "type": "keyword" },
+        "uri": { "type": "keyword" },
+        "status": { "type": "integer" },
+        "request_time": { "type": "float" }
+      }
+    }
+  },
+  "priority": 100
+}

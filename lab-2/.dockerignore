@@ -1,0 +1,9 @@
+*
+!Dockerfile.opensearch
+!certs/
+!certs/root-ca.pem
+!certs/opensearch-hot.pem
+!certs/opensearch-hot.key
+!certs/opensearch-warm.pem
+!certs/opensearch-warm.key
+!Dockerfile.dashboards
